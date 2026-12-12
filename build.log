@@ -1,0 +1,80 @@
+Unable to find image 'devkitpro/devkitarm:latest' locally
+latest: Pulling from devkitpro/devkitarm
+59e22667830b: Pulling fs layer
+3c5026e520ae: Pulling fs layer
+ea5d3216df1f: Pulling fs layer
+74701f26999d: Pulling fs layer
+59e22667830b: Download complete
+ea5d3216df1f: Download complete
+956ab3702a6f: Download complete
+59e22667830b: Pull complete
+3c5026e520ae: Download complete
+74701f26999d: Download complete
+74701f26999d: Pull complete
+ea5d3216df1f: Pull complete
+3c5026e520ae: Pull complete
+Digest: sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+Status: Downloaded newer image for devkitpro/devkitarm:latest
+warning: 3ds-cmake-1.5.2-1 is up to date -- skipping
+warning: 3ds-examples-20240917-1 is up to date -- skipping
+warning: 3ds-pkg-config-0.28-5 is up to date -- skipping
+warning: catnip-0.2.0-1 is up to date -- skipping
+warning: citro2d-1.7.0-1 is up to date -- skipping
+warning: citro3d-1.7.1-2 is up to date -- skipping
+warning: devkitARM-r68-1 is up to date -- skipping
+warning: devkitarm-cmake-1.2.4-1 is up to date -- skipping
+warning: devkitarm-crtls-1.2.6-1 is up to date -- skipping
+warning: devkitarm-newlib-4.6.0.20260123-5 is up to date -- skipping
+warning: libctru-2.7.0-1 is up to date -- skipping
+warning: 3dslink-0.6.3-1 is up to date -- skipping
+warning: 3dstools-1.3.1-3 is up to date -- skipping
+warning: devkit-env-1.0.1-2 is up to date -- skipping
+warning: devkitARM-gdb-14.1-2 is up to date -- skipping
+warning: devkitarm-binutils-2.46.0-1 is up to date -- skipping
+warning: devkitarm-gcc-16.1.0-1 is up to date -- skipping
+warning: general-tools-1.4.4-1 is up to date -- skipping
+warning: picasso-2.7.2-3 is up to date -- skipping
+warning: tex3ds-2.3.0-4 is up to date -- skipping
+ there is nothing to do
+/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc -g -Wall -O2 -mword-relocations -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -I/opt/devkitpro/libctru/include -D__3DS__ -c source/main.c -o build/main.o
+source/main.c: In function 'drawWorld':
+source/main.c:289:9: error: too few arguments to function 'C2D_DrawTriangle'; expected 10, have 8
+  289 |         C2D_DrawTriangle(x0, y0, x1, y1, x2, y2, body, 0);
+      |         ^~~~~~~~~~~~~~~~
+In file included from /opt/devkitpro/libctru/include/citro2d.h:18,
+                 from source/main.c:3:
+/opt/devkitpro/libctru/include/c2d/base.h:398:6: note: declared here
+  398 | bool C2D_DrawTriangle(
+      |      ^~~~~~~~~~~~~~~~
+source/main.c:290:9: error: too few arguments to function 'C2D_DrawTriangle'; expected 10, have 8
+  290 |         C2D_DrawTriangle(x0, y0, x2, y2, x3, y3, body, 0);
+      |         ^~~~~~~~~~~~~~~~
+/opt/devkitpro/libctru/include/c2d/base.h:398:6: note: declared here
+  398 | bool C2D_DrawTriangle(
+      |      ^~~~~~~~~~~~~~~~
+source/main.c: In function 'drawBottom':
+source/main.c:337:5: error: too few arguments to function 'C2D_DrawTriangle'; expected 10, have 8
+  337 |     C2D_DrawTriangle(70, 40, 110, 40, 160, 150, C(120, 160, 255), 0);
+      |     ^~~~~~~~~~~~~~~~
+/opt/devkitpro/libctru/include/c2d/base.h:398:6: note: declared here
+  398 | bool C2D_DrawTriangle(
+      |      ^~~~~~~~~~~~~~~~
+source/main.c:338:5: error: too few arguments to function 'C2D_DrawTriangle'; expected 10, have 8
+  338 |     C2D_DrawTriangle(70, 40, 160, 150, 120, 150, C(120, 160, 255), 0);
+      |     ^~~~~~~~~~~~~~~~
+/opt/devkitpro/libctru/include/c2d/base.h:398:6: note: declared here
+  398 | bool C2D_DrawTriangle(
+      |      ^~~~~~~~~~~~~~~~
+source/main.c:339:5: error: too few arguments to function 'C2D_DrawTriangle'; expected 10, have 8
+  339 |     C2D_DrawTriangle(210, 40, 250, 40, 200, 150, C(150, 110, 255), 0);
+      |     ^~~~~~~~~~~~~~~~
+/opt/devkitpro/libctru/include/c2d/base.h:398:6: note: declared here
+  398 | bool C2D_DrawTriangle(
+      |      ^~~~~~~~~~~~~~~~
+source/main.c:340:5: error: too few arguments to function 'C2D_DrawTriangle'; expected 10, have 8
+  340 |     C2D_DrawTriangle(210, 40, 200, 150, 160, 150, C(150, 110, 255), 0);
+      |     ^~~~~~~~~~~~~~~~
+/opt/devkitpro/libctru/include/c2d/base.h:398:6: note: declared here
+  398 | bool C2D_DrawTriangle(
+      |      ^~~~~~~~~~~~~~~~
+make: *** [Makefile:14: build/main.o] Error 1
