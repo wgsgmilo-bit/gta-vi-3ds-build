@@ -7,7 +7,7 @@ CFLAGS := -g -Wall -O2 -mword-relocations $(ARCH) -I$(DEVKITPRO)/libctru/include
 LDFLAGS := -specs=3dsx.specs -g $(ARCH)
 LIBS := -L$(DEVKITPRO)/libctru/lib -lcitro2d -lcitro3d -lctru -lm
 
-all: gta3ds.cia
+all: gta3ds.cia gta3ds.3dsx
 
 build/main.o: source/main.c
 	@mkdir -p build
@@ -22,11 +22,8 @@ gta3ds.3dsx: gta3ds.elf
 gta3ds.smdh: icon.png
 	smdhtool --create "GTA VI" "GTA VI 3DS" "Fan build" icon.png $@
 
-gta3ds.bnr: banner.png banner.wav
-	bannertool makebanner -i banner.png -a banner.wav -o $@
-
-gta3ds.cia: gta3ds.elf gta3ds.smdh gta3ds.bnr app.rsf
-	makerom -f cia -o $@ -target t -elf gta3ds.elf -rsf app.rsf -icon gta3ds.smdh -banner gta3ds.bnr -exefslogo
+gta3ds.cia: gta3ds.elf gta3ds.smdh app.rsf
+	makerom -f cia -o $@ -target t -elf gta3ds.elf -rsf app.rsf -icon gta3ds.smdh -exefslogo
 
 clean:
-	rm -rf build gta3ds.elf gta3ds.3dsx gta3ds.cia gta3ds.smdh gta3ds.bnr
+	rm -rf build gta3ds.elf gta3ds.3dsx gta3ds.cia gta3ds.smdh
