@@ -4,8 +4,11 @@ BasicInfo:
   ProductCode             : "CTR-P-GTA6"
   ContentType             : Application
   Logo                    : Homebrew
+
+SystemControlInfo:
+  SaveDataSize            : 0
   RemasterVersion         : 0, 0, 0
-  Category                : Application
+  StackSize               : 0x100000
 
 TitleInfo:
   Category                : Application
