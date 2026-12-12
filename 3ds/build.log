@@ -39,6 +39,6 @@ warning: tex3ds-2.3.0-4 is up to date -- skipping
 /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc -g -Wall -O2 -mword-relocations -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -I/opt/devkitpro/libctru/include -D__3DS__ -c source/main.c -o build/main.o
 /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc -specs=3dsx.specs -g -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft build/main.o -L/opt/devkitpro/libctru/lib -lcitro2d -lcitro3d -lctru -lm -o gta3ds.elf
 smdhtool --create "GTA VI" "GTA VI 3DS" "Fan build" icon.png gta3ds.smdh
-bannertool makebanner -i banner.png -a banner.wav -o gta3ds.bnr
-make: bannertool: No such file or directory
-make: *** [Makefile:26: gta3ds.bnr] Error 127
+makerom -f cia -o gta3ds.cia -target t -elf gta3ds.elf -rsf app.rsf -icon gta3ds.smdh -exefslogo
+make: makerom: No such file or directory
+make: *** [Makefile:26: gta3ds.cia] Error 127
