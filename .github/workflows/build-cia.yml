@@ -3,10 +3,7 @@ name: build-cia
 on:
   push:
     paths:
-      - '3ds/source/**'
-      - '3ds/Makefile'
-      - '3ds/app.rsf'
-      - '3ds/tools/**'
+      - '3ds/**'
       - '.github/workflows/build-cia.yml'
   workflow_dispatch:
 
@@ -19,22 +16,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install devkitPro
+      - name: Make icon and banner
         run: |
-          wget -q https://apt.devkitpro.org/install-devkitpro-pacman
-          chmod +x install-devkitpro-pacman
-          sudo ./install-devkitpro-pacman
-          sudo dkp-pacman -Syu --noconfirm 3ds-dev
-
-      - name: Build
-        run: |
-          export DEVKITPRO=/opt/devkitpro
-          export DEVKITARM=$DEVKITPRO/devkitARM
-          export PATH=$DEVKITPRO/tools/bin:$DEVKITARM/bin:$PATH
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
           cd 3ds
-          pip install --quiet pillow
           python3 tools/make_assets.py
-          make 2>&1 | tee build.log
+
+      - name: Build in the devkitPro image
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src/3ds devkitpro/devkitarm \
+            bash -lc "dkp-pacman -S --noconfirm --needed 3ds-dev && make" 2>&1 | tee 3ds/build.log
 
       - name: Save build log
         if: always()
@@ -44,6 +35,7 @@ jobs:
           cp 3ds/build.log build.log 2>/dev/null || true
           git add -A
           git commit -m "Build log" || true
+          git pull --rebase --autostash origin main || true
           git push || true
 
       - name: Publish CIA
@@ -55,4 +47,5 @@ jobs:
           cp 3ds/gta3ds.3dsx gta3ds.3dsx 2>/dev/null || true
           git add gta3ds.cia gta3ds.3dsx
           git commit -m "Add built CIA" || true
+          git pull --rebase --autostash origin main || true
           git push || true
