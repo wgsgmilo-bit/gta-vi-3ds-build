@@ -4,12 +4,8 @@ BasicInfo:
   ProductCode             : "CTR-P-GTA6"
   ContentType             : Application
   Logo                    : Homebrew
-  UniqueId                : 0xF0001
   RemasterVersion         : 0, 0, 0
   Category                : Application
-
-RomFs:
-  RootPath                : romfs
 
 TitleInfo:
   Category                : Application
