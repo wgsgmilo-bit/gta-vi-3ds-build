@@ -1,12 +1,12 @@
 Unable to find image 'devkitpro/devkitarm:latest' locally
 latest: Pulling from devkitpro/devkitarm
-59e22667830b: Pulling fs layer
 3c5026e520ae: Pulling fs layer
-74701f26999d: Pulling fs layer
 ea5d3216df1f: Pulling fs layer
-59e22667830b: Download complete
-ea5d3216df1f: Download complete
+74701f26999d: Pulling fs layer
+59e22667830b: Pulling fs layer
 956ab3702a6f: Download complete
+ea5d3216df1f: Download complete
+59e22667830b: Download complete
 59e22667830b: Pull complete
 3c5026e520ae: Download complete
 74701f26999d: Download complete
@@ -40,9 +40,4 @@ warning: tex3ds-2.3.0-4 is up to date -- skipping
 /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc -specs=3dsx.specs -g -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft build/main.o -L/opt/devkitpro/libctru/lib -lcitro2d -lcitro3d -lctru -lm -o gta3ds.elf
 smdhtool --create "GTA VI" "GTA VI 3DS" "Fan build" icon.png gta3ds.smdh
 makerom -f cia -o gta3ds.cia -target t -elf gta3ds.elf -rsf app.rsf -icon gta3ds.smdh -exefslogo
-[EXHEADER ERROR] Parameter Not Found: "AccessControlInfo/CoreVersion"
-[EXHEADER ERROR] Failed to create ExHeader
-[NCCH ERROR] Failed to build ExHeader
-[NCCH ERROR] NCCH Build Process Failed
-[RESULT] Failed to build NCCH (ret = -11)
-make: *** [Makefile:26: gta3ds.cia] Error 245
+3dsxtool gta3ds.elf gta3ds.3dsx
