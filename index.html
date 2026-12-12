@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GRAND THEFT AUTO VI — 3DS BUILD</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="stage">
+  <div id="shell">
+
+    <div class="top-lip">
+      <button class="trigger" data-act="l" aria-label="L button">L</button>
+      <div class="cam-pill"><span class="cam-dot"></span> 3D OFF</div>
+      <div class="power-pill"><span class="led"></span></div>
+      <button class="trigger" data-act="r" aria-label="R button">R</button>
+    </div>
+
+    <div class="screen-wrap top-wrap">
+      <div class="bezel">
+        <canvas id="top" width="800" height="480"></canvas>
+        <div class="glass"></div>
+      </div>
+    </div>
+
+    <div class="hinge">
+      <div class="hinge-bar"><i></i><span>VI</span><i></i></div>
+    </div>
+
+    <div class="lower">
+      <div class="screen-wrap bottom-wrap">
+        <div class="bezel">
+          <div class="bottom-screen">
+            <canvas id="logoCanvas" width="1160" height="870"></canvas>
+            <div class="scrim"></div>
+            <div class="panel">
+              <div class="panel-head">
+                <span class="ph-title"><b>PERFORMANCE</b> / LEONIDA ENGINE</span>
+                <span class="ph-clock" id="stClock">--:--:--</span>
+              </div>
+              <div class="grid" id="statGrid">
+                <div class="cell"><span class="k">CPU</span><span class="v" id="stCpu">0<i>%</i></span></div>
+                <div class="cell"><span class="k">GPU<b>*</b></span><span class="v" id="stGpu">0<i>%</i></span></div>
+                <div class="cell"><span class="k">FPS</span><span class="v" id="stFps">60<i>fps</i></span></div>
+                <div class="cell"><span class="k">FRAME</span><span class="v" id="stFrame">0.0<i>ms</i></span></div>
+                <div class="cell"><span class="k">PING</span><span class="v" id="stPing">--<i>ms</i></span></div>
+                <div class="cell"><span class="k">DRAW</span><span class="v" id="stDraw">0<i>calls</i></span></div>
+                <div class="cell"><span class="k">OBJECTS</span><span class="v" id="stObj">0</span></div>
+                <div class="cell"><span class="k">RAM</span><span class="v" id="stRam">--<i>mb</i></span></div>
+              </div>
+              <canvas id="fpsGraph" width="520" height="76"></canvas>
+              <div class="panel-foot">
+                <span id="stNote">* GPU time is measured from the canvas render pass.</span>
+                <span id="stFpsTag">60 V-SYNC</span>
+              </div>
+            </div>
+            <div class="screen-glare"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="dpad" id="dpad">
+          <button class="d-up" data-act="up" aria-label="Up"></button>
+          <button class="d-left" data-act="left" aria-label="Left"></button>
+          <button class="d-right" data-act="right" aria-label="Right"></button>
+          <button class="d-down" data-act="down" aria-label="Down"></button>
+          <span class="d-center"></span>
+        </div>
+
+        <div class="stick-zone">
+          <div class="stick-label">C-STICK</div>
+          <div class="cstick" id="cstick"><div class="nub" id="nub"></div></div>
+          <div class="stick-hint">AIM</div>
+        </div>
+
+        <div class="abxy">
+          <button class="btn-x" data-act="x">X</button>
+          <button class="btn-y" data-act="y">Y</button>
+          <button class="btn-a" data-act="a">A</button>
+          <button class="btn-b" data-act="b">B</button>
+        </div>
+
+        <div class="menu-row">
+          <button class="pill-btn" data-act="select">SELECT <i>MAP</i></button>
+          <button class="pill-btn" data-act="start">START</button>
+          <button class="pill-btn" data-act="mute">SOUND <i>ON</i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stamp">
+      <span>LEONIDA OS 1.0</span>
+      <span class="stamp-dot"></span>
+      <span>SUPER-STABLE 3D</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
