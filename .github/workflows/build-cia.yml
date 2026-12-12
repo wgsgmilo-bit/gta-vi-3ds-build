@@ -22,10 +22,18 @@ jobs:
           cd 3ds
           python3 tools/make_assets.py
 
+      - name: Get makerom
+        run: |
+          curl -sL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.4/makerom-v0.18.4-ubuntu_x86_64.zip
+          mkdir -p tools
+          unzip -o /tmp/makerom.zip -d tools
+          chmod +x tools/makerom
+          ./tools/makerom -help | head -3
+
       - name: Build in the devkitPro image
         run: |
-          docker run --rm -v "$PWD:/src" -w /src/3ds devkitpro/devkitarm \
-            bash -lc "dkp-pacman -S --noconfirm --needed 3ds-dev && make" 2>&1 | tee 3ds/build.log
+          docker run --rm -v "$PWD:/src" -v "$PWD/tools:/tools" -w /src/3ds devkitpro/devkitarm \
+            bash -lc 'export PATH=/tools:$PATH; dkp-pacman -S --noconfirm --needed 3ds-dev && make' 2>&1 | tee 3ds/build.log
 
       - name: Save build log
         if: always()
