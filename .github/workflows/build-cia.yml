@@ -1,0 +1,58 @@
+name: build-cia
+
+on:
+  push:
+    paths:
+      - '3ds/source/**'
+      - '3ds/Makefile'
+      - '3ds/app.rsf'
+      - '3ds/tools/**'
+      - '.github/workflows/build-cia.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install devkitPro
+        run: |
+          wget -q https://apt.devkitpro.org/install-devkitpro-pacman
+          chmod +x install-devkitpro-pacman
+          sudo ./install-devkitpro-pacman
+          sudo dkp-pacman -Syu --noconfirm 3ds-dev
+
+      - name: Build
+        run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITARM=$DEVKITPRO/devkitARM
+          export PATH=$DEVKITPRO/tools/bin:$DEVKITARM/bin:$PATH
+          cd 3ds
+          pip install --quiet pillow
+          python3 tools/make_assets.py
+          make 2>&1 | tee build.log
+
+      - name: Save build log
+        if: always()
+        run: |
+          git config user.name "cia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp 3ds/build.log build.log 2>/dev/null || true
+          git add -A
+          git commit -m "Build log" || true
+          git push || true
+
+      - name: Publish CIA
+        if: success()
+        run: |
+          git config user.name "cia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp 3ds/gta3ds.cia gta3ds.cia
+          cp 3ds/gta3ds.3dsx gta3ds.3dsx 2>/dev/null || true
+          git add gta3ds.cia gta3ds.3dsx
+          git commit -m "Add built CIA" || true
+          git push || true
