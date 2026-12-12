@@ -8,6 +8,7 @@
 
 #define MAPW 1400.0f
 #define MAPH 900.0f
+#define SHORE 1240.0f
 
 static u32 C(int r, int g, int b) { return C2D_Color32(r, g, b, 255); }
 static float clampf(float v, float a, float b) { return v < a ? a : (v > b ? b : v); }
@@ -16,22 +17,20 @@ static float distf(float ax, float ay, float bx, float by) { float dx = ax - bx,
 static C2D_TextBuf gBuf;
 static C2D_Text gTxt;
 
-static void text(float x, float y, float s, const char *str, u32 clr)
+static void text(float x, float y, float s, const char *str)
 {
     C2D_TextBufClear(gBuf);
     C2D_TextParse(&gTxt, gBuf, str);
     C2D_TextOptimize(&gTxt);
     C2D_DrawText(&gTxt, C2D_AlignLeft, x, y, 0.5f, s, s);
-    (void)clr;
 }
 
-static void textc(float x, float y, float s, const char *str, u32 clr)
+static void textc(float x, float y, float s, const char *str)
 {
     C2D_TextBufClear(gBuf);
     C2D_TextParse(&gTxt, gBuf, str);
     C2D_TextOptimize(&gTxt);
     C2D_DrawText(&gTxt, C2D_AlignCenter, x, y, 0.5f, s, s);
-    (void)clr;
 }
 
 // ---- world ----
@@ -48,7 +47,7 @@ static Ped peds[10];
 typedef struct { float x, y, vx, vy, life; int hostile; } Bullet;
 static Bullet bullets[48];
 
-static float px = 240, py = 330, aimx = 1, aimy = 0;
+static float px = 270, py = 240, aimx = 1, aimy = 0;
 static int inCar = -1, hp = 100, cash = 250, wanted = 0, mission = 0;
 static float camx = 0, camy = 0, crimeT = 0, deadT = 0;
 static int dead = 0, frames = 0;
@@ -80,10 +79,10 @@ static void initWorld(void)
     }
 
     for (int i = 0; i < 6; i++) { cars[i].used = 0; cars[i].speed = 0; }
-    cars[0].x = 300; cars[0].y = 300; cars[0].ang = 0; cars[0].color = 0; cars[0].used = 1;
-    cars[1].x = 560; cars[1].y = 470; cars[1].ang = 1.57f; cars[1].color = 1; cars[1].used = 1;
-    cars[2].x = 880; cars[2].y = 300; cars[2].ang = 3.14f; cars[2].color = 2; cars[2].used = 1;
-    cars[3].x = 1080; cars[3].y = 640; cars[3].ang = 0.7f; cars[3].color = 3; cars[3].used = 1;
+    cars[0].x = 270; cars[0].y = 250; cars[0].ang = 0; cars[0].color = 0; cars[0].used = 1;
+    cars[1].x = 480; cars[1].y = 430; cars[1].ang = 1.57f; cars[1].color = 1; cars[1].used = 1;
+    cars[2].x = 900; cars[2].y = 250; cars[2].ang = 3.14f; cars[2].color = 2; cars[2].used = 1;
+    cars[3].x = 1100; cars[3].y = 620; cars[3].ang = 0.7f; cars[3].color = 3; cars[3].used = 1;
 
     for (int i = 0; i < 10; i++) {
         peds[i].alive = 0;
@@ -91,14 +90,14 @@ static void initWorld(void)
         peds[i].cd = 0;
     }
     for (int i = 0; i < 6; i++) {
-        peds[i].x = 180 + (float)((i * 137) % 900);
-        peds[i].y = 160 + (float)((i * 211) % 600);
+        peds[i].x = 270 + (float)((i * 137) % 700);
+        peds[i].y = 240 + (float)((i * 211) % 500);
         peds[i].ang = (float)i;
         peds[i].alive = 1;
     }
 
     for (int i = 0; i < 48; i++) bullets[i].life = 0;
-    px = 240; py = 330; hp = 100; cash = 250; wanted = 0; mission = 0;
+    px = 270; py = 240; hp = 100; cash = 250; wanted = 0; mission = 0;
     inCar = -1; dead = 0; deadT = 0; crimeT = 0;
 }
 
@@ -107,8 +106,8 @@ static void spawnCop(void)
     for (int i = 6; i < 10; i++) {
         if (!peds[i].alive) {
             float a = (float)(rand() % 628) / 100.0f;
-            peds[i].x = px + cosf(a) * 220;
-            peds[i].y = py + sinf(a) * 220;
+            peds[i].x = px + cosf(a) * 200;
+            peds[i].y = py + sinf(a) * 200;
             peds[i].alive = 1;
             peds[i].cop = 1;
             peds[i].cd = 1.0f;
@@ -146,7 +145,7 @@ static void update(float dt)
         deadT -= dt;
         if (deadT <= 0) {
             dead = 0; hp = 100; wanted = 0; cash -= 100; if (cash < 0) cash = 0;
-            px = 240; py = 330; inCar = -1;
+            px = 270; py = 240; inCar = -1;
         }
         return;
     }
@@ -160,7 +159,7 @@ static void update(float dt)
         c->ang += ix * 2.2f * dt * clampf(fabsf(c->speed) / 80.0f, 0, 1) * (c->speed < 0 ? -1 : 1);
         float nx = c->x + cosf(c->ang) * c->speed * dt;
         float ny = c->y + sinf(c->ang) * c->speed * dt;
-        if (nx < 10 || ny < 10 || nx > MAPW - 10 || ny > MAPH - 10 || hitsBlock(nx, ny, 16)) {
+        if (nx < 10 || ny < 10 || nx > SHORE - 10 || ny > MAPH - 10 || hitsBlock(nx, ny, 16)) {
             c->speed = -c->speed * 0.25f;
         } else {
             c->x = nx; c->y = ny;
@@ -175,7 +174,7 @@ static void update(float dt)
             float m = sqrtf(ix * ix + iy * iy);
             aimx = ix / m; aimy = iy / m;
         }
-        if (nx > 10 && nx < MAPW - 10 && !hitsBlock(nx, py, 8)) px = nx;
+        if (nx > 10 && nx < SHORE - 10 && !hitsBlock(nx, py, 8)) px = nx;
         if (ny > 10 && ny < MAPH - 10 && !hitsBlock(px, ny, 8)) py = ny;
 
         if (kDown & KEY_A) {
@@ -203,7 +202,6 @@ static void update(float dt)
                 bullets[i].life = 0;
                 wanted = wanted < 5 ? wanted + 1 : 5;
                 crimeT = 0;
-                if (peds[j].cop) cash += 0;
             }
         }
     }
@@ -233,7 +231,7 @@ static void update(float dt)
         if (crimeT > 2.0f) { crimeT = 0; spawnCop(); }
     }
 
-    if (mission == 0 && distf(px, py, 1180, 700) < 30) {
+    if (mission == 0 && distf(px, py, 1180, 620) < 30) {
         mission = 1; cash += 500;
     }
 
@@ -244,15 +242,15 @@ static void update(float dt)
 static void drawWorld(void)
 {
     C2D_DrawRectSolid(0, 0, 0, 400, 240, C(46, 96, 52));
-    C2D_DrawRectSolid(1250 - camx, 0, 0, 150, 240, C(20, 70, 120));
-    C2D_DrawRectSolid(1240 - camx, 0, 0, 12, 240, C(226, 210, 160));
+    C2D_DrawRectSolid(SHORE - camx, 0, 0, 160, 240, C(20, 70, 120));
+    C2D_DrawRectSolid(SHORE - 10 - camx, 0, 0, 12, 240, C(226, 210, 160));
 
-    for (int gx = 0; gx < 7; gx++) {
-        float x = 60 + gx * 210 - camx;
+    for (int gx = 0; gx < 6; gx++) {
+        float x = 230 + gx * 210 - camx;
         C2D_DrawRectSolid(x, 0, 0, 80, 240, C(58, 58, 66));
     }
-    for (int gy = 0; gy < 5; gy++) {
-        float y = 50 + gy * 190 - camy;
+    for (int gy = 0; gy < 4; gy++) {
+        float y = 200 + gy * 190 - camy;
         C2D_DrawRectSolid(0, y, 0, 400, 80, C(58, 58, 66));
     }
 
@@ -267,9 +265,8 @@ static void drawWorld(void)
         C2D_DrawRectSolid(x + 12, y + b->h - 26, 0, b->w - 24, 14, C(120, 120, 140));
     }
 
-    // mission marker
     if (mission == 0) {
-        float mx = 1180 - camx, my = 700 - camy;
+        float mx = 1180 - camx, my = 620 - camy;
         C2D_DrawCircleSolid(mx, my, 0, 14, C(255, 200, 60));
         C2D_DrawCircleSolid(mx, my, 0, 8, C(255, 240, 180));
     }
@@ -286,8 +283,8 @@ static void drawWorld(void)
         float x1 = x + ca * hw + sa * hh, y1 = y + sa * hw - ca * hh;
         float x2 = x - ca * hw + sa * hh, y2 = y - sa * hw - ca * hh;
         float x3 = x - ca * hw - sa * hh, y3 = y - sa * hw + ca * hh;
-        C2D_DrawTriangle(x0, y0, x1, y1, x2, y2, body, 0);
-        C2D_DrawTriangle(x0, y0, x2, y2, x3, y3, body, 0);
+        C2D_DrawTriangle(x0, y0, body, x1, y1, body, x2, y2, body, 0);
+        C2D_DrawTriangle(x0, y0, body, x2, y2, body, x3, y3, body, 0);
         C2D_DrawCircleSolid(x + ca * 4, y + sa * 4, 0, 5, C(30, 40, 60));
     }
 
@@ -311,20 +308,19 @@ static void drawWorld(void)
         C2D_DrawCircleSolid(x + aimx * 12, y + aimy * 12, 0, 3, C(30, 30, 40));
     }
 
-    // HUD
     C2D_DrawRectSolid(8, 8, 0, 120, 8, C(20, 20, 26));
     C2D_DrawRectSolid(8, 8, 0, 120.0f * (hp / 100.0f), 8, hp > 30 ? C(70, 220, 130) : C(240, 60, 80));
     char buf[64];
     snprintf(buf, sizeof(buf), "$%d", cash);
-    text(8, 20, 0.55f, buf, C(255, 255, 255));
+    text(8, 20, 0.55f, buf);
     for (int i = 0; i < 5; i++) {
         C2D_DrawCircleSolid(330 + i * 12, 14, 0, 4, i < wanted ? C(255, 200, 60) : C(90, 90, 100));
     }
-    if (mission == 0) text(8, 220, 0.45f, "REACH THE PIER", C(255, 220, 120));
-    else text(8, 220, 0.45f, "MISSION PASSED - FREE ROAM", C(140, 240, 160));
+    if (mission == 0) text(8, 220, 0.45f, "REACH THE PIER");
+    else text(8, 220, 0.45f, "MISSION PASSED - FREE ROAM");
     if (dead) {
         C2D_DrawRectSolid(0, 0, 0, 400, 240, C(40, 0, 10));
-        textc(200, 110, 1.2f, "WASTED", C(255, 60, 80));
+        textc(200, 110, 1.2f, "WASTED");
     }
 }
 
@@ -333,28 +329,27 @@ static void drawBottom(void)
     C2D_DrawRectSolid(0, 0, 0, 320, 240, C(255, 79, 168));
     C2D_DrawRectSolid(0, 0, 0, 320, 60, C(255, 120, 190));
 
-    // V
-    C2D_DrawTriangle(70, 40, 110, 40, 160, 150, C(120, 160, 255), 0);
-    C2D_DrawTriangle(70, 40, 160, 150, 120, 150, C(120, 160, 255), 0);
-    C2D_DrawTriangle(210, 40, 250, 40, 200, 150, C(150, 110, 255), 0);
-    C2D_DrawTriangle(210, 40, 200, 150, 160, 150, C(150, 110, 255), 0);
+    C2D_DrawTriangle(70, 40, C(120, 160, 255), 110, 40, C(120, 160, 255), 160, 150, C(120, 160, 255), 0);
+    C2D_DrawTriangle(70, 40, C(120, 160, 255), 160, 150, C(120, 160, 255), 120, 150, C(120, 160, 255), 0);
+    C2D_DrawTriangle(210, 40, C(150, 110, 255), 250, 40, C(150, 110, 255), 200, 150, C(150, 110, 255), 0);
+    C2D_DrawTriangle(210, 40, C(150, 110, 255), 200, 150, C(150, 110, 255), 160, 150, C(150, 110, 255), 0);
     C2D_DrawRectSolid(250, 40, 0, 26, 110, C(255, 160, 80));
 
-    textc(160, 78, 0.9f, "grand", C(255, 255, 255));
-    textc(160, 96, 0.9f, "theft", C(255, 255, 255));
-    textc(160, 114, 0.9f, "auto", C(255, 255, 255));
+    textc(160, 78, 0.9f, "grand");
+    textc(160, 96, 0.9f, "theft");
+    textc(160, 114, 0.9f, "auto");
 
     C2D_DrawRectSolid(0, 160, 0, 320, 80, C(20, 10, 26));
     char buf[64];
     snprintf(buf, sizeof(buf), "FPS %d", (int)(fps + 0.5f));
-    text(12, 170, 0.55f, buf, C(80, 240, 210));
-    snprintf(buf, sizeof(buf), "ENT %d", 6 + 10);
-    text(12, 190, 0.55f, buf, C(255, 255, 255));
+    text(12, 170, 0.55f, buf);
+    snprintf(buf, sizeof(buf), "ENT %d", 16);
+    text(12, 190, 0.55f, buf);
     snprintf(buf, sizeof(buf), "WANTED %d", wanted);
-    text(12, 210, 0.55f, buf, C(255, 200, 90));
-    text(170, 170, 0.55f, "LEONIDA", C(255, 120, 190));
-    text(170, 190, 0.55f, mission ? "1/1" : "0/1", C(255, 255, 255));
-    text(170, 210, 0.45f, "C-STICK AIM", C(180, 160, 200));
+    text(12, 210, 0.55f, buf);
+    text(170, 170, 0.55f, "LEONIDA");
+    text(170, 190, 0.55f, mission ? "1/1" : "0/1");
+    text(170, 210, 0.45f, "C-STICK AIM");
 }
 
 int main(int argc, char **argv)
