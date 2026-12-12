@@ -1,0 +1,36 @@
+name: sync-source
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the playable source from the live build
+        run: |
+          base="https://grand-theft-auto-vi-3ds-build-tc2otf.freebuff.site"
+          mkdir -p js
+          curl -fsSL "$base/index.html" -o index.html
+          curl -fsSL "$base/styles.css" -o styles.css
+          curl -fsSL "$base/qr.png" -o qr.png
+          for f in game audio world perf main; do
+            curl -fsSL "$base/js/$f.js" -o "js/$f.js"
+          done
+          ls -l index.html styles.css qr.png js
+      - name: Commit the files
+        run: |
+          git config user.name "gta-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Sync playable source files"
+          git push
