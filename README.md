@@ -2,19 +2,29 @@
 
 A small, fan-made open-world GTA VI tribute built as a dual-screen **3DS-style** web game. Top screen is the game. Bottom screen is the GTA VI logo with a live performance panel.
 
-## Play
+## Play (GitHub Pages)
 
-**https://grand-theft-auto-vi-3ds-build-tc2otf.freebuff.site**
+**https://wgsgmilo-bit.github.io/gta-vi-3ds-build/**
 
 ## Scan the QR code
 
-![QR code for the game](https://grand-theft-auto-vi-3ds-build-tc2otf.freebuff.site/qr.png)
+![QR code for the game](qr.png)
 
 Scan it with a phone, or open it with the **Nintendo 3DS camera**. It opens the game in a browser.
 
-> **Important:** this is an HTML5 build, not a `.cia` or `.3dsx` file. FBI can only install those formats, so this build **cannot** be installed with FBI. It runs in a browser.
+> **Important:** this is an HTML5 build, not a `.cia` or `.3dsx` file. FBI can only install those formats, so this build **cannot** be installed with FBI. A `.cia` must be compiled with a 3DS toolchain (devkitPro) from C code. This project is a web game, so there is no installable file to give FBI.
 
-The QR image is also served at `https://grand-theft-auto-vi-3ds-build-tc2otf.freebuff.site/qr.png`.
+## Source
+
+All game files are in this repo:
+
+- `index.html` — the 3DS shell and screens
+- `styles.css` — the shell, screens and panel
+- `js/main.js` — boot and input
+- `js/game.js` — world, driving, shooting, police, missions, story
+- `js/world.js` — the baked Leonida map
+- `js/audio.js` — all sound effects, made with WebAudio
+- `js/perf.js` — the bottom screen logo and performance panel
 
 ## What is in this build
 
